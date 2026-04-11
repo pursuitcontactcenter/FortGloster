@@ -3,4 +3,14 @@
     <label>Google Config</label>
     <pluralLabel>Google Config</pluralLabel>
     <visibility>Public</visibility>
+    <fields>
+        <fullName>Google_API_Key__c</fullName>
+        <externalId>false</externalId>
+        <fieldManageability>DeveloperControlled</fieldManageability>
+        <label>Google API Key</label>
+        <length>255</length>
+        <required>false</required>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
 </CustomObject>

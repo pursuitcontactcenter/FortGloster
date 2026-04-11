@@ -194,4 +194,257 @@
     </searchLayouts>
     <sharingModel>Private</sharingModel>
     <visibility>Public</visibility>
+    <fields>
+        <fullName>Actual_Days_for_Tour_Plan__c</fullName>
+        <externalId>false</externalId>
+        <label>Actual Tour Days</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Actual_Tour_Days__c</fullName>
+        <description>This field made to show value of Actual Tour days in report</description>
+        <externalId>false</externalId>
+        <formula>Actual_Days_for_Tour_Plan__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Actual Tour Days</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Approval_Date__c</fullName>
+        <label>Approval/Rejected Date</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Approval_Status__c</fullName>
+        <description>Approval Status</description>
+        <label>Approval Status</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>New</fullName>
+                    <default>false</default>
+                    <label>New</label>
+                </value>
+                <value>
+                    <fullName>Sent For Approval</fullName>
+                    <default>false</default>
+                    <label>Sent For Approval</label>
+                </value>
+                <value>
+                    <fullName>Approved</fullName>
+                    <default>false</default>
+                    <label>Approved</label>
+                </value>
+                <value>
+                    <fullName>Rejected</fullName>
+                    <default>false</default>
+                    <label>Rejected</label>
+                </value>
+                <value>
+                    <fullName>Freezed</fullName>
+                    <default>false</default>
+                    <label>Completed/Freezed</label>
+                </value>
+                <value>
+                    <fullName>Cancelled</fullName>
+                    <default>false</default>
+                    <label>Cancelled</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Check_User_And_Manager_ID__c</fullName>
+        <description>This field is used for Conditional visibilty of the Lightning Buttons in the Tour Plan record page. This is an internal field.</description>
+        <formula>IF( $User.Id =  UserSH__r.Id   , True, False)</formula>
+        <label>Check User And Manager ID</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>End_Date__c</fullName>
+        <description>Enter End Date</description>
+        <label>End Date</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Expenes_Status__c</fullName>
+        <label>Expense Status</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>New</fullName>
+                    <default>true</default>
+                    <label>New</label>
+                </value>
+                <value>
+                    <fullName>Approved By Manager</fullName>
+                    <default>false</default>
+                    <label>Approved By Manager</label>
+                </value>
+                <value>
+                    <fullName>Approved By Finance team</fullName>
+                    <default>false</default>
+                    <label>Approved By Finance team</label>
+                </value>
+                <value>
+                    <fullName>Rejected By Manager</fullName>
+                    <default>false</default>
+                    <label>Rejected By Manager</label>
+                </value>
+                <value>
+                    <fullName>Rejected By Finance</fullName>
+                    <default>false</default>
+                    <label>Rejected By Finance</label>
+                </value>
+                <value>
+                    <fullName>Send Approval To Manager</fullName>
+                    <default>false</default>
+                    <label>Send Approval To Manager</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>H_Q__c</fullName>
+        <description>Enter Headquarter</description>
+        <externalId>false</externalId>
+        <label>H.Q</label>
+        <length>50</length>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Location__c</fullName>
+        <description>Location</description>
+        <externalId>false</externalId>
+        <label>Location</label>
+        <length>150</length>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Name__c</fullName>
+        <defaultValue>$User.FirstName +&apos; &apos; +$User.LastName</defaultValue>
+        <description>Name</description>
+        <externalId>false</externalId>
+        <label>User Name</label>
+        <length>50</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Offline_Tour_ID__c</fullName>
+        <externalId>false</externalId>
+        <label>Offline Tour ID</label>
+        <length>50</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Reason_for_Cancellation__c</fullName>
+        <label>Reason for Cancellation</label>
+        <length>131072</length>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Start_Date__c</fullName>
+        <description>Start Date</description>
+        <label>Start Date</label>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Total_Day_Tour_Plan__c</fullName>
+        <externalId>false</externalId>
+        <formula>(End_Date__c  -  Start_Date__c)+1</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Total Day Tour Plan</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Tour_Plan_Number__c</fullName>
+        <description>This field is used in Email Templates and Reports. Do not Delete</description>
+        <externalId>false</externalId>
+        <formula>Name</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>This field is used in Email Templates and Reports. Do not Delete</inlineHelpText>
+        <label>Tour Plan Number</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Tour_Plan_Reminder_Checkbox__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Tour Plan Reminder Checkbox</label>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>UserSH__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Tour Plan Approver</label>
+        <referenceTo>User</referenceTo>
+        <relationshipName>TourPlans</relationshipName>
+        <required>false</required>
+        <trackHistory>true</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
 </CustomObject>
