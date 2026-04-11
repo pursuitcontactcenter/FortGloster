@@ -1,0 +1,641 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fields>
+        <fullName>Adjusted_KM__c</fullName>
+        <externalId>false</externalId>
+        <label>Adjusted KM</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>4</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Approval_Status__c</fullName>
+        <description>This field reflects the approval status of the Tour plan the visit is associated with. This is used in the flow. This is an internal field.</description>
+        <externalId>false</externalId>
+        <formula>TEXT( Tour_Plans__r.Approval_Status__c )</formula>
+        <label>Approval Status</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>CheckCrossForComplianceOnVisit__c</fullName>
+        <description>This is for checking red cross image of Compliance Visit</description>
+        <formula>IF(  Compliance_on_Visit__c=IMAGE(&quot;/resource/CheckIn_CMV__error_icon_non_compliant&quot;, &quot;Error red X&quot;, 25, 25),True,False)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Check Cross For Compliance On Visit</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>CheckIn_Distance_KM__c</fullName>
+        <externalId>false</externalId>
+        <label>CheckIn Distance KM</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>CheckIn_Duration__c</fullName>
+        <externalId>false</externalId>
+        <label>CheckIn Duration</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>CheckOut_Distance_KM__c</fullName>
+        <externalId>false</externalId>
+        <label>CheckOut Distance KM</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>CheckOut_Duration__c</fullName>
+        <externalId>false</externalId>
+        <label>CheckOut Duration</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Check_In_Comment__c</fullName>
+        <description>This field is required to store any additional comment while doing a check in.</description>
+        <inlineHelpText>Provide any additional comment</inlineHelpText>
+        <label>Outcome of Visit</label>
+        <length>131000</length>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>5</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Checked_In_Completed__c</fullName>
+        <formula>NOT(ISBLANK(CheckIn_CMV__Check_in_Date_Time__c))</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Checked In Completed</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Checked_In__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Checked In</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Combined_date_and_dealer_lead__c</fullName>
+        <description>This field shows either the Dealer or Lead combined with the Date of the Visit. This field is visible in  the flow.</description>
+        <externalId>false</externalId>
+        <formula>IF(
+    NOT(ISBLANK(CheckIn_CMV__Account__r.Id)), CheckIn_CMV__Account__r.Name,
+    IF(NOT(ISBLANK(CheckIn_CMV__Lead__r.Id)), CheckIn_CMV__Lead__r.LastName,
+    IF(NOT(ISBLANK(CheckIn_CMV__Opportunity__r.Id)), CheckIn_CMV__Opportunity__r.Name,
+    &quot;No Name&quot;
+))) &amp; &quot; || &quot; &amp; 
+TEXT(DAY(Planned_Date_2__c)) &amp; &quot;-&quot; &amp; TEXT(MONTH(Planned_Date_2__c)) &amp; &quot;-&quot; &amp; TEXT(YEAR(Planned_Date_2__c))</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <inlineHelpText>Shows the Dealer/Leader and the Date</inlineHelpText>
+        <label>Combined Date and Visit</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Compliance_on_Visit__c</fullName>
+        <description>Shows if visit is under compliance considering the compliance rules when the visit was done.</description>
+        <externalId>false</externalId>
+        <formula>IF(
+  NOT(ISBLANK(CheckIn_CMV__Check_in_Date_Time__c)) &amp;&amp;  Distance__c &gt; 1  &amp;&amp;   
+  NOT(ISBLANK( CheckIn_CMV__Check_out_Coordinates__Latitude__s ))  ,
+       IMAGE(&quot;/resource/CheckIn_CMV__error_icon_non_compliant&quot;, &quot;Error red X&quot;, 25, 25),
+  IF(
+    ISBLANK(CheckIn_CMV__Check_in_Date_Time__c), 
+    IMAGE(&quot;/resource/CheckIn_CMV__error_icon_non_compliant&quot;, &quot;Error red X&quot;, 25, 25),
+  IF(
+    ISBLANK(  Distance__c ), 
+    IMAGE(&quot;/resource/CheckIn_CMV__error_icon_non_compliant&quot;, &quot;Error red X&quot;, 25, 25),
+      
+       IF( NOT(ISBLANK(CheckIn_CMV__Check_in_Date_Time__c)) &amp;&amp; 
+               ISBLANK(CheckIn_CMV__Check_out_Coordinates__Latitude__s ) , 
+        IMAGE(&quot;/resource/CheckIn_CMV__error_icon_non_compliant&quot;, &quot;Error red X&quot;, 25, 25), 
+        IMAGE(&quot;/resource/CheckIn_CMV__success_icon_compliant&quot;, &quot;Green Check&quot;, 25, 25)))))</formula>
+        <label>Compliance on Visit(N)</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Count__c</fullName>
+        <externalId>false</externalId>
+        <label>Count</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Customer_Status__c</fullName>
+        <label>Customer Status</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Existing</fullName>
+                    <default>false</default>
+                    <label>Existing</label>
+                </value>
+                <value>
+                    <fullName>New</fullName>
+                    <default>false</default>
+                    <label>New</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Daily_Log_Recoard_Link__c</fullName>
+        <externalId>false</externalId>
+        <formula>HYPERLINK(&quot;/&quot; &amp;  Daily_Log__c ,  Daily_Log__r.Name , &quot;_blank&quot;)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Daily Log</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Daily_Log__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Daily Log</label>
+        <referenceTo>Daily_Log__c</referenceTo>
+        <relationshipLabel>Visits</relationshipLabel>
+        <relationshipName>Visits</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Department_Name__c</fullName>
+        <description>this field take input for department name from user.</description>
+        <externalId>false</externalId>
+        <label>Department Name</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Description__c</fullName>
+        <label>Description</label>
+        <length>131072</length>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Distance__c</fullName>
+        <description>CheckIn Distance from Dealer/Lead Location with Visit Location in Km</description>
+        <externalId>false</externalId>
+        <formula>DISTANCE(CheckIn_CMV__Check_in_Coordinates__c,  CheckIn_CMV__Check_out_Coordinates__c , &apos;km&apos;)</formula>
+        <label>Distance In Km</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>4</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Follow_Up_Date__c</fullName>
+        <label>Follow Up Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Head_Office__c</fullName>
+        <description>take input from user of headoffice name .</description>
+        <externalId>false</externalId>
+        <label>Head Office</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Offline_Tour_ID__c</fullName>
+        <externalId>false</externalId>
+        <label>Offline Tour ID</label>
+        <length>50</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Old_Tour_Plan_Details_Id__c</fullName>
+        <description>This field store the Old Id, required for data migration. This is an internal field which is marked as External Id. To be hidden after data migration.</description>
+        <externalId>true</externalId>
+        <label>Old Tour Plan Details Id</label>
+        <length>50</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Order_Placed__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Order Placed</label>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Other_Reason__c</fullName>
+        <label>Other Reason</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Person_to_meet__c</fullName>
+        <label>Person to meet</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Planned_Date_2__c</fullName>
+        <description>This field stores the date when a visit is scheduled. Field is visible during visit creation.</description>
+        <inlineHelpText>Date of the visit</inlineHelpText>
+        <label>Planned Date</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Planned_Day__c</fullName>
+        <description>This field calcultes the day of the week the when the visit is planned. Field is visible in page layout.</description>
+        <externalId>false</externalId>
+        <formula>CASE(
+WEEKDAY(Planned_Date_2__c),
+1, &quot;Sunday&quot;,
+2, &quot;Monday&quot;,
+3, &quot;Tuesday&quot;,
+4, &quot;Wednesday&quot;,
+5, &quot;Thursday&quot;,
+6, &quot;Friday&quot;,
+7, &quot;Saturday&quot;,
+&quot;Error&quot;
+)</formula>
+        <inlineHelpText>Day of the week when visit is planned</inlineHelpText>
+        <label>Planned Day</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Planned_Tour_Day__c</fullName>
+        <description>This Field Was Created To Check Visit Tour Day Like Day1,Day2 and so on</description>
+        <externalId>false</externalId>
+        <formula>&quot;DAY-&quot;+TEXT((Planned_Date_2__c - Tour_Plans__r.Start_Date__c)+1)</formula>
+        <label>Planned Tour Day</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Purpose_Of_Visit__c</fullName>
+        <label>Purpose Of Visit</label>
+        <length>32768</length>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Purpose_of_Visit_Fill_before_Tour__c</fullName>
+        <description>This field stores the purpose of the particular visit when it is created. Field is visible in flow.</description>
+        <inlineHelpText>Stors purpose of this visit</inlineHelpText>
+        <label>Purpose of Visit (Fill before Tour)</label>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Reason_for_Order_not_placed__c</fullName>
+        <label>Reason for Order not placed</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Owner not present</fullName>
+                    <default>false</default>
+                    <label>Owner not present</label>
+                </value>
+                <value>
+                    <fullName>Shop is closed</fullName>
+                    <default>false</default>
+                    <label>Shop is closed</label>
+                </value>
+                <value>
+                    <fullName>Owner doesn’t have sufficient money</fullName>
+                    <default>false</default>
+                    <label>Owner doesn’t have sufficient money</label>
+                </value>
+                <value>
+                    <fullName>Previous stock not sold</fullName>
+                    <default>false</default>
+                    <label>Previous stock not sold</label>
+                </value>
+                <value>
+                    <fullName>Not interested in product</fullName>
+                    <default>false</default>
+                    <label>Not interested in product</label>
+                </value>
+                <value>
+                    <fullName>Other</fullName>
+                    <default>false</default>
+                    <label>Other</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Remarks__c</fullName>
+        <label>Remarks</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>TextArea</type>
+    </fields>
+    <fields>
+        <fullName>Subject__c</fullName>
+        <label>Subject</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Cold Call</fullName>
+                    <default>false</default>
+                    <label>Cold Call</label>
+                </value>
+                <value>
+                    <fullName>Courtesy Visit</fullName>
+                    <default>false</default>
+                    <label>Courtesy Visit</label>
+                </value>
+                <value>
+                    <fullName>Follow Up</fullName>
+                    <default>false</default>
+                    <label>Follow Up</label>
+                </value>
+                <value>
+                    <fullName>Future Requirement</fullName>
+                    <default>false</default>
+                    <label>Future Requirement</label>
+                </value>
+                <value>
+                    <fullName>Payment/Collection</fullName>
+                    <default>false</default>
+                    <label>Payment/Collection</label>
+                </value>
+                <value>
+                    <fullName>Other</fullName>
+                    <default>false</default>
+                    <label>Other</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Tour_Plans__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <description>This field is a lookup with Tour Plan Object. It stores the id of the associated Tour Plan. Field is visible in the flow as well as in the record page.</description>
+        <inlineHelpText>Associated Tour Plan</inlineHelpText>
+        <label>Tour Plans</label>
+        <referenceTo>Tour_Plan__c</referenceTo>
+        <relationshipLabel>Visits</relationshipLabel>
+        <relationshipName>Visits</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>true</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Tour_Stage__c</fullName>
+        <description>This field describes whether the Visit is planned or unplanned. Field is used in flow.</description>
+        <inlineHelpText>Planned or Unplanned</inlineHelpText>
+        <label>Visit Type</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Planned</fullName>
+                    <default>false</default>
+                    <label>Planned</label>
+                </value>
+                <value>
+                    <fullName>Unplanned</fullName>
+                    <default>false</default>
+                    <label>Unplanned</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Transit_Name__c</fullName>
+        <description>take input from user of vist type of transit name if transit.</description>
+        <externalId>false</externalId>
+        <label>Transit Name</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Type__c</fullName>
+        <label>Type</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Customer Visit</fullName>
+                    <default>false</default>
+                    <label>Customer Visit</label>
+                </value>
+                <value>
+                    <fullName>Office Visit</fullName>
+                    <default>false</default>
+                    <label>Office Visit</label>
+                </value>
+                <value>
+                    <fullName>Dealer_Distributor</fullName>
+                    <default>false</default>
+                    <label>Dealer / Distributor</label>
+                </value>
+                <value>
+                    <fullName>Other</fullName>
+                    <default>false</default>
+                    <label>Other</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Unique_Number__c</fullName>
+        <externalId>false</externalId>
+        <label>Unique Number</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Visit_Date__c</fullName>
+        <label>Visit Date</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Visit_Indication__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF(
+(( CheckIn_CMV__Check_out_Date_Time__c - CheckIn_CMV__Check_in_Date_Time__c ) * 24 * 60) &lt; 2,
+IMAGE(&quot;/resource/red_down_arrow&quot;, &quot;Red Down Arrow&quot;, 25, 25),
+IF(
+(( CheckIn_CMV__Check_out_Date_Time__c - CheckIn_CMV__Check_in_Date_Time__c ) * 24 * 60) &gt; 90,
+IMAGE(&quot;/resource/red_up_arrow&quot;, &quot;Red Up Arrow&quot;, 25, 25),
+IMAGE(&quot;/resource/CheckIn_CMV__success_icon_compliant&quot;, &quot;Green Check&quot;, 25, 25)
+)
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Visit Indication</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Visit_Is_Completed__c</fullName>
+        <description>This field gets True value when the visit is completed. Field is visible in the record page.</description>
+        <formula>IF( NOT(ISNULL(CheckIn_CMV__Check_out_Date_Time__c )) , True, False)</formula>
+        <inlineHelpText>Visit completion status</inlineHelpText>
+        <label>Visit Is Completed</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Visit_Recoard_Link__c</fullName>
+        <externalId>false</externalId>
+        <formula>HYPERLINK(&quot;/&quot; &amp; Id , Name , &quot;_blank&quot;)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Visit Recoard Link</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Visit_Sort_Order__c</fullName>
+        <externalId>false</externalId>
+        <label>Visit Sort Order</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Visited__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF(ISBLANK( CheckIn_CMV__Check_in_Date_Time__c ),
+   IMAGE(&quot;/resource/CheckIn_CMV__error_icon_non_compliant&quot;, &quot;Error red X&quot;, 25, 25),
+
+IF(ISBLANK( CheckIn_CMV__Check_in_Date_Time__c ) &amp;&amp; Planned_Date_2__c &lt; TODAY() ,
+   IMAGE(&quot;/resource/CheckIn_CMV__error_icon_non_compliant&quot;, &quot;Error red X&quot;, 25, 25),
+     
+        IMAGE(&quot;/resource/CheckIn_CMV__success_icon_compliant&quot;, &quot;Green Check&quot;, 25, 25) ) )</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Visited</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+</CustomObject>

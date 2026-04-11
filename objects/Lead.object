@@ -283,4 +283,53 @@
         <searchResultsAdditionalFields>CORE.USERS.ALIAS</searchResultsAdditionalFields>
     </searchLayouts>
     <sharingModel>ReadWriteTransfer</sharingModel>
+    <fields>
+        <fullName>Lead_Path__c</fullName>
+        <label>Lead Path</label>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>Enquiry</fullName>
+                    <default>true</default>
+                    <label>Enquiry</label>
+                </value>
+                <value>
+                    <fullName>BOM Upload</fullName>
+                    <default>false</default>
+                    <label>BOM Upload</label>
+                </value>
+                <value>
+                    <fullName>Converted</fullName>
+                    <default>false</default>
+                    <label>Converted</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Location__c</fullName>
+        <description>This Field Contains Value of Lead Latitude and Longitude.</description>
+        <displayLocationInDecimal>false</displayLocationInDecimal>
+        <label>Location</label>
+        <required>false</required>
+        <scale>2</scale>
+        <trackFeedHistory>false</trackFeedHistory>
+        <type>Location</type>
+    </fields>
+    <fields>
+        <fullName>Visit__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Visit</label>
+        <referenceTo>CheckIn_CMV__Visit__c</referenceTo>
+        <relationshipLabel>Leads</relationshipLabel>
+        <relationshipName>Leads</relationshipName>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <type>Lookup</type>
+    </fields>
 </CustomObject>

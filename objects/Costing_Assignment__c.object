@@ -4,4 +4,14 @@
     <enableFeeds>false</enableFeeds>
     <label>Costing Assignment</label>
     <visibility>Public</visibility>
+    <fields>
+        <fullName>Last_Assigned_User__c</fullName>
+        <externalId>false</externalId>
+        <label>Last Assigned User</label>
+        <length>200</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
 </CustomObject>
