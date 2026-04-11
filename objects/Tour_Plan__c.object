@@ -447,4 +447,9 @@
         <trackTrending>false</trackTrending>
         <type>Lookup</type>
     </fields>
+    <recordTypes>
+        <fullName>Tour_Plan_Layout</fullName>
+        <active>true</active>
+        <label>Tour Plan Layout</label>
+    </recordTypes>
 </CustomObject>
