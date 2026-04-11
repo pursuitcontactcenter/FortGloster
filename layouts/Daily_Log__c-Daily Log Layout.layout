@@ -31,6 +31,10 @@
                 <behavior>Edit</behavior>
                 <field>Total_Deviation_Percentage__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Day_In_Address__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>

@@ -3,4 +3,36 @@
     <enableFeeds>false</enableFeeds>
     <externalSharingModel>ReadWrite</externalSharingModel>
     <sharingModel>ReadWrite</sharingModel>
+    <fields>
+        <fullName>ActionDefinition</fullName>
+    </fields>
+    <fields>
+        <fullName>ActionType</fullName>
+    </fields>
+    <fields>
+        <fullName>FlowDefinition</fullName>
+    </fields>
+    <fields>
+        <fullName>FlowInterviewId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>IsMandatory</fullName>
+    </fields>
+    <fields>
+        <fullName>IsUiRemoveHidden</fullName>
+    </fields>
+    <fields>
+        <fullName>Order</fullName>
+    </fields>
+    <fields>
+        <fullName>Pinned</fullName>
+    </fields>
+    <fields>
+        <fullName>RecordId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Status</fullName>
+    </fields>
 </CustomObject>

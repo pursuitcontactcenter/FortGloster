@@ -74,4 +74,29 @@
     <enableFeeds>false</enableFeeds>
     <externalSharingModel>Private</externalSharingModel>
     <sharingModel>Private</sharingModel>
+    <fields>
+        <fullName>AuxiliaryTriggeringRecord</fullName>
+    </fields>
+    <fields>
+        <fullName>Duration</fullName>
+    </fields>
+    <fields>
+        <fullName>OrchestrationDeveloperName</fullName>
+    </fields>
+    <fields>
+        <fullName>OrchestrationLabel</fullName>
+    </fields>
+    <fields>
+        <fullName>OwnerId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Status</fullName>
+    </fields>
+    <fields>
+        <fullName>TriggeringRecord</fullName>
+    </fields>
+    <fields>
+        <fullName>TriggeringRecordType</fullName>
+    </fields>
 </CustomObject>

@@ -45,4 +45,19 @@
     <enableFeeds>false</enableFeeds>
     <externalSharingModel>Private</externalSharingModel>
     <sharingModel>Read</sharingModel>
+    <fields>
+        <fullName>FeedItemId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>GiverId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Message</fullName>
+    </fields>
+    <fields>
+        <fullName>OwnerId</fullName>
+        <type>Lookup</type>
+    </fields>
 </CustomObject>

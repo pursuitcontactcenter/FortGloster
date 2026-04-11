@@ -68,4 +68,18 @@
         <searchResultsAdditionalFields>RelatedPerson</searchResultsAdditionalFields>
     </searchLayouts>
     <sharingModel>ControlledByParent</sharingModel>
+    <fields>
+        <fullName>Email</fullName>
+    </fields>
+    <fields>
+        <fullName>Name</fullName>
+    </fields>
+    <fields>
+        <fullName>RelatedPersonId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>VideoCallId</fullName>
+        <type>MasterDetail</type>
+    </fields>
 </CustomObject>
