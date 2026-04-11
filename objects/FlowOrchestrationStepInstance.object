@@ -74,4 +74,18 @@
     <enableFeeds>false</enableFeeds>
     <externalSharingModel>Private</externalSharingModel>
     <sharingModel>Private</sharingModel>
+    <fields>
+        <fullName>Label</fullName>
+    </fields>
+    <fields>
+        <fullName>OrchestrationInstanceId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>StageInstanceId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Status</fullName>
+    </fields>
 </CustomObject>

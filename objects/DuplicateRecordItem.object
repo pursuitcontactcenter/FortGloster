@@ -116,4 +116,12 @@
     <enableFeeds>false</enableFeeds>
     <externalSharingModel>ControlledByParent</externalSharingModel>
     <sharingModel>ControlledByParent</sharingModel>
+    <fields>
+        <fullName>DuplicateRecordSetId</fullName>
+        <type>MasterDetail</type>
+    </fields>
+    <fields>
+        <fullName>RecordId</fullName>
+        <type>Lookup</type>
+    </fields>
 </CustomObject>

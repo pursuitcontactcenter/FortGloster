@@ -130,4 +130,12 @@
     <enableFeeds>false</enableFeeds>
     <externalSharingModel>ControlledByParent</externalSharingModel>
     <sharingModel>ControlledByParent</sharingModel>
+    <fields>
+        <fullName>ScorecardId</fullName>
+        <type>MasterDetail</type>
+    </fields>
+    <fields>
+        <fullName>TargetEntityId</fullName>
+        <type>Lookup</type>
+    </fields>
 </CustomObject>

@@ -102,4 +102,47 @@
     <enableFeeds>false</enableFeeds>
     <externalSharingModel>Private</externalSharingModel>
     <sharingModel>Private</sharingModel>
+    <fields>
+        <fullName>ActionPlanState</fullName>
+        <type>Picklist</type>
+    </fields>
+    <fields>
+        <fullName>ActionPlanTemplateVersionId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ActualEndDate</fullName>
+    </fields>
+    <fields>
+        <fullName>ActualStartDate</fullName>
+    </fields>
+    <fields>
+        <fullName>EndDate</fullName>
+    </fields>
+    <fields>
+        <fullName>IsUsingHolidayHours</fullName>
+    </fields>
+    <fields>
+        <fullName>Name</fullName>
+    </fields>
+    <fields>
+        <fullName>OwnerId</fullName>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>ScheduleFrequency</fullName>
+    </fields>
+    <fields>
+        <fullName>ShouldAllowOverride</fullName>
+    </fields>
+    <fields>
+        <fullName>StartDate</fullName>
+    </fields>
+    <fields>
+        <fullName>StatusCode</fullName>
+    </fields>
+    <fields>
+        <fullName>TargetId</fullName>
+        <type>Lookup</type>
+    </fields>
 </CustomObject>
